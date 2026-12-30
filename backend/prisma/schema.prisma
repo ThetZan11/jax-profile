@@ -1,0 +1,176 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model AdminUser {
+  id           String    @id @default(cuid()) @db.VarChar(191)
+  email        String    @unique @db.VarChar(191)
+  name         String    @db.VarChar(120)
+  passwordHash String    @db.VarChar(255)
+  role         String    @default("admin") @db.VarChar(32)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("admin_users")
+}
+
+model SiteContent {
+  id Int @id @default(1)
+
+  // SEO metadata
+  seoTitle       String @default("Zayyar Ye Yint — Content Creator Portfolio") @db.VarChar(200)
+  seoDescription String @default("") @db.Text
+
+  // Hero & Brand
+  eyebrow               String @default("Content Creator · Video Editor · Designer") @db.VarChar(200)
+  greeting              String @default("Hi, I’m") @db.VarChar(100)
+  displayName           String @default("Zayyar") @db.VarChar(120)
+  taglineLine1          String @default("Turning ideas into visuals.") @db.VarChar(255)
+  taglineLine2          String @default("And visuals into stories.") @db.VarChar(255)
+  photoCaption          String @default("A creative mind. A storyteller at heart.") @db.VarChar(255)
+  profilePhotoPath      String @default("") @db.VarChar(500)
+  heroPrimaryCtaLabel   String @default("Email Me") @db.VarChar(80)
+  heroSecondaryCtaLabel String @default("Send a Message") @db.VarChar(80)
+  heroScrollLabel       String @default("Explore my work") @db.VarChar(80)
+
+  // About Section
+  showAbout    Boolean @default(true)
+  aboutEyebrow String  @default("01 / The person behind the pixels") @db.VarChar(200)
+  aboutHeading String  @default("About Me") @db.VarChar(120)
+  aboutText    String  @default("") @db.Text
+  resumeLabel  String  @default("View Resume") @db.VarChar(80)
+  resumeUrl    String  @default("") @db.VarChar(500)
+
+  // Skills & Software Section
+  showSkills      Boolean @default(true)
+  skillsEyebrow   String  @default("02 / My creative toolkit") @db.VarChar(200)
+  skillsHeading   String  @default("Skills") @db.VarChar(120)
+  showSoftware    Boolean @default(true)
+  softwareHeading String  @default("Software") @db.VarChar(120)
+
+  // Projects Section
+  showProjects     Boolean @default(true)
+  projectsEyebrow  String  @default("03 / Ideas brought to life") @db.VarChar(200)
+  projectsHeading  String  @default("Projects") @db.VarChar(120)
+  projectLinkLabel String  @default("Click for more details") @db.VarChar(100)
+
+  // Contact Section
+  showContact    Boolean @default(true)
+  contactEyebrow String  @default("04 / Let’s create something together") @db.VarChar(200)
+  contactHeading String  @default("Contact Me") @db.VarChar(120)
+  contactIntro   String  @default("") @db.Text
+  email          String  @default("") @db.VarChar(255)
+  instagram      String  @default("") @db.VarChar(120)
+  phoneDisplay   String  @default("") @db.VarChar(80)
+  phoneLink      String  @default("") @db.VarChar(80)
+  showQrCard     Boolean @default(true)
+  qrImagePath    String  @default("") @db.VarChar(500)
+  qrCaption      String  @default("Scan to call Zayyar") @db.VarChar(160)
+
+  // Footer
+  footerText String @default("") @db.VarChar(255)
+
+  // Typography & Theme
+  headingFont  String @default("Anton") @db.VarChar(80)
+  bodyFont     String @default("Mona Sans") @db.VarChar(80)
+  defaultTheme String @default("light") @db.VarChar(16)
+
+  updatedAt DateTime @updatedAt
+
+  @@map("site_content")
+}
+
+model Skill {
+  id          String   @id @default(cuid()) @db.VarChar(191)
+  name        String   @db.VarChar(120)
+  icon        String   @default("sparkles") @db.VarChar(64)
+  description String   @default("") @db.VarChar(300)
+  visible     Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sortOrder])
+  @@map("skills")
+}
+
+model SoftwareTool {
+  id        String   @id @default(cuid()) @db.VarChar(191)
+  name      String   @db.VarChar(120)
+  logoPath  String   @default("") @db.VarChar(500)
+  visible   Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder])
+  @@map("software_tools")
+}
+
+model Project {
+  id          String      @id @default(cuid()) @db.VarChar(191)
+  title       String      @db.VarChar(180)
+  category    String      @default("") @db.VarChar(80)
+  description String      @default("") @db.Text
+  link        String      @default("") @db.VarChar(500)
+  imagePath   String      @default("") @db.VarChar(500)
+  visible     Boolean     @default(true)
+  sortOrder   Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  events      SiteEvent[]
+
+  @@index([sortOrder])
+  @@map("projects")
+}
+
+model SocialLink {
+  id        String   @id @default(cuid()) @db.VarChar(191)
+  platform  String   @db.VarChar(60)
+  label     String   @db.VarChar(100)
+  url       String   @db.VarChar(500)
+  visible   Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder])
+  @@map("social_links")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid()) @db.VarChar(191)
+  name      String   @db.VarChar(120)
+  email     String   @db.VarChar(191)
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  adminNote String   @default("") @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+  @@index([isRead, createdAt])
+  @@map("contact_messages")
+}
+
+model SiteEvent {
+  id        Int      @id @default(autoincrement())
+  kind      String   @db.VarChar(32)
+  projectId String?  @db.VarChar(191)
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  visitorId String   @db.VarChar(64)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([kind, createdAt])
+  @@index([projectId])
+  @@map("site_events")
+}

@@ -1,0 +1,25 @@
+{
+  "name": "jax-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Upgraded Portfolio & Full CMS Dashboard for Jax (Zayyar Ye Yint) — Next.js, NestJS, Neon PostgreSQL & Vercel Blob",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "db:generate": "npm --prefix backend run prisma:generate",
+    "db:migrate": "npm --prefix backend run prisma:migrate",
+    "db:push": "npm --prefix backend run prisma:push",
+    "db:seed": "npm --prefix backend run prisma:seed",
+    "db:setup": "npm run db:generate && npm run db:migrate && npm run db:seed",
+    "dev:backend": "npm --prefix backend run start:dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -k -n API,WEB -c yellow,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "start:backend": "npm --prefix backend run start:prod",
+    "start:frontend": "npm --prefix frontend run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Vercel local links
+.vercel/
+
+# Build outputs
+backend/dist/
+frontend/.next/
+frontend/out/
+
+# Local dev disk uploads (production uses Vercel Blob; default seed visuals live in frontend/public/seed/)
+backend/uploads/
+
+# OS & Editor
+.DS_Store
+*.log

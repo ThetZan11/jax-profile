@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="52%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#glow)"/>
+  <rect x="370" y="42" width="220" height="310" rx="28" fill="#180a10" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.45" stroke-width="3"/><polygon points="462,162 462,232 522,197" fill="#fde7b5"/><rect x="86" y="110" width="220" height="18" rx="9" fill="#fff" fill-opacity="0.22"/><rect x="86" y="148" width="160" height="14" rx="7" fill="#fff" fill-opacity="0.16"/><rect x="650" y="130" width="210" height="18" rx="9" fill="#fff" fill-opacity="0.22"/><rect x="650" y="168" width="145" height="14" rx="7" fill="#fff" fill-opacity="0.16"/>
+  <rect x="44" y="388" width="872" height="108" rx="20" fill="#170a0d" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.22"/>
+  <text x="74" y="434" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="700" fill="#fde7b5" letter-spacing="3.2">REELS · TIKTOK · VERTICAL STORYTELLING</text>
+  <text x="74" y="472" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="800" fill="#ffffff">Creative Short Video</text>
+</svg>

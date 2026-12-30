@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="52%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#glow)"/>
+  <rect x="90" y="90" width="780" height="175" rx="18" fill="#120709" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.28"/><rect x="122" y="128" width="260" height="36" rx="8" fill="#fb923c" fill-opacity="0.85"/><rect x="396" y="128" width="320" height="36" rx="8" fill="#f43f5e" fill-opacity="0.85"/><rect x="180" y="180" width="430" height="30" rx="8" fill="#fde047" fill-opacity="0.72"/><line x1="485" y1="74" x2="485" y2="285" stroke="#ffffff" stroke-width="3"/><polygon points="475,74 495,74 485,90" fill="#ffffff"/>
+  <rect x="44" y="388" width="872" height="108" rx="20" fill="#170a0d" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.22"/>
+  <text x="74" y="434" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="700" fill="#fde7b5" letter-spacing="3.2">COLOR GRADING · SOUND DESIGN · PACING</text>
+  <text x="74" y="472" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="800" fill="#ffffff">Edited Video</text>
+</svg>
