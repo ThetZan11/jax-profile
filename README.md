@@ -92,3 +92,6 @@ git push -u origin main
    - `NEXT_PUBLIC_API_URL` = *(leave empty so browser uses same-origin `/api/v1/*` proxy)*
 5. Click **Deploy**!
 6. Update `CORS_ORIGIN` on the backend project to your final frontend URL if needed, and verify login by clicking your brand name in the portfolio navbar.
+
+
+Git Tokern - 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L
