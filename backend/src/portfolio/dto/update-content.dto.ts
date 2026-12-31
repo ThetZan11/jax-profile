@@ -48,6 +48,10 @@ export class UpdateContentDto {
   photoCaption?: string;
 
   @IsOptional()
+  @IsBoolean()
+  showPhotoCaption?: boolean;
+
+  @IsOptional()
   @IsString()
   @MaxLength(500)
   profilePhotoPath?: string;

@@ -303,7 +303,7 @@ export function PortfolioClient({
                   />
                 )}
               </div>
-              {content.photoCaption && (
+              {content.showPhotoCaption !== false && content.photoCaption && (
                 <div className="absolute -bottom-5 left-1/2 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-glass/40 bg-glass-shade/40 px-6 py-3 text-center text-sm font-semibold shadow-glass backdrop-blur-xl">
                   {content.photoCaption}
                 </div>

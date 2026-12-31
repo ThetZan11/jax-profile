@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { updateSiteContent } from "@/lib/api";
 import type { SiteContent } from "@/lib/types";
 
@@ -25,6 +26,7 @@ type HeroDraft = {
   taglineLine1: string;
   taglineLine2: string;
   photoCaption: string;
+  showPhotoCaption: boolean;
   heroPrimaryCtaLabel: string;
   heroSecondaryCtaLabel: string;
   heroScrollLabel: string;
@@ -40,6 +42,7 @@ function pickDraft(c: SiteContent): HeroDraft {
     taglineLine1: c.taglineLine1,
     taglineLine2: c.taglineLine2,
     photoCaption: c.photoCaption,
+    showPhotoCaption: c.showPhotoCaption ?? true,
     heroPrimaryCtaLabel: c.heroPrimaryCtaLabel,
     heroSecondaryCtaLabel: c.heroSecondaryCtaLabel,
     heroScrollLabel: c.heroScrollLabel,
@@ -189,13 +192,34 @@ export function HeroBrandSection({ content }: { content: SiteContent }) {
 
           <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="hero-caption">Floating Photo Caption Badge</Label>
-            <Input
-              id="hero-caption"
-              value={draft.photoCaption}
-              onChange={(e) =>
-                setDraft((p) => ({ ...p, photoCaption: e.target.value }))
-              }
-            />
+            <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
+              <Input
+                id="hero-caption"
+                value={draft.photoCaption}
+                disabled={!draft.showPhotoCaption}
+                onChange={(e) =>
+                  setDraft((p) => ({ ...p, photoCaption: e.target.value }))
+                }
+                placeholder="A creative mind. A storyteller at heart."
+                className="flex-1"
+              />
+              <div className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-border bg-background px-3">
+                <Switch
+                  id="show-photo-caption"
+                  checked={draft.showPhotoCaption}
+                  onCheckedChange={(checked) =>
+                    setDraft((p) => ({ ...p, showPhotoCaption: checked }))
+                  }
+                  aria-label="Toggle floating photo caption badge visibility"
+                />
+                <Label
+                  htmlFor="show-photo-caption"
+                  className="cursor-pointer text-xs font-medium"
+                >
+                  {draft.showPhotoCaption ? "Visible" : "Hidden"}
+                </Label>
+              </div>
+            </div>
           </div>
         </CardContent>
       </Card>

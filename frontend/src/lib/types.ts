@@ -9,6 +9,7 @@ export interface SiteContent {
   taglineLine1: string;
   taglineLine2: string;
   photoCaption: string;
+  showPhotoCaption: boolean;
   profilePhotoPath: string;
   heroPrimaryCtaLabel: string;
   heroSecondaryCtaLabel: string;
